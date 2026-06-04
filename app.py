@@ -6,5 +6,21 @@ app = Flask(__name__)
 def home():
     return {"message":"app running"}
 
+@app.route("/todo/create", methods=["POST"])
+def createTodo():
+    return {"message":"todo create success"}
+
+@app.route("/todos", methods=["GET"])
+def readTodo():
+    return {"message":"todo read success ff"}
+
+@app.route("/todo/modify", methods=["PATCH"])
+def updateTodo():
+    return {"message":"todo update success"}
+
+@app.route("/todo/remove", methods=["DELETE"])
+def deleteTodo():
+    return {"message":"todo delete success"}
+
 if __name__ == "__main__":
     app.run(debug=True)
